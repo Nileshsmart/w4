@@ -1706,7 +1706,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const vw = window.innerWidth;
     const vh = window.innerHeight;
 
-    const t  = ease(Math.max(0, Math.min(1, (scrollProg - .05) / .50)));
+    const isMobile = vw <= 768;
+    const tStart  = isMobile ? 0.02 : 0.05;
+    const tRange  = isMobile ? 0.48 : 0.50;
+    const t  = ease(Math.max(0, Math.min(1, (scrollProg - tStart) / tRange)));
     const cW = lerp(homeAnchorWidth,            vw, t);
     const cH = lerp(homeAnchorHeight,           vh, t);
     const cX = lerp(homeAnchorLeftOffset, 0, t);
@@ -1718,6 +1721,8 @@ document.addEventListener('DOMContentLoaded', () => {
     homeCard.style.left         = cX + 'px';
     homeCard.style.top          = cY + 'px';
     homeCard.style.borderRadius = cR + 'px';
+    homeCard.style.position     = 'absolute';
+    homeCard.style.zIndex       = '50';
 
     const tf = Math.max(0, 1 - t * 2.8);
     if (homeInner) {
@@ -1736,7 +1741,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (homePlaySvg) { homePlaySvg.setAttribute('width', si); homePlaySvg.setAttribute('height', si); }
     }
 
-    if (t >= 0.97) {
+    if (t >= 0.95) {
       if (!isFS) {
         isFS = true;
         if (homeFsUI) homeFsUI.classList.add('show');
@@ -1813,7 +1818,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ScrollTrigger.create({
       trigger: homeSection,
       start: 'top top',
-      end: '+=900',
+      end: () => '+=900',
       onUpdate: self => {
         targetProg = self.progress;
         if (!rafId) rafId = requestAnimationFrame(smoothStep);
@@ -1860,7 +1865,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     // Scroll page smoothly to expand and play the video
     homePlayBtn.addEventListener('click', () => {
-      const targetY = homeSection.getBoundingClientRect().top + window.scrollY + 600;
+      const targetY = homeSection.getBoundingClientRect().top + window.scrollY + 450;
       window.scrollTo({ top: targetY, behavior: 'smooth' });
     });
   }
@@ -1920,7 +1925,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const vw = window.innerWidth;
     const vh = window.innerHeight;
 
-    const t  = ease(Math.max(0, Math.min(1, (scrollProg - .05) / .50)));
+    const isMobile = vw <= 768;
+    const tStart  = isMobile ? 0.02 : 0.05;
+    const tRange  = isMobile ? 0.48 : 0.50;
+    const t  = ease(Math.max(0, Math.min(1, (scrollProg - tStart) / tRange)));
     const cW = lerp(aboutAnchorWidth,            vw, t);
     const cH = lerp(aboutAnchorHeight,           vh, t);
     const cX = lerp(aboutAnchorLeftOffset, 0, t);
@@ -1932,6 +1940,8 @@ document.addEventListener('DOMContentLoaded', () => {
     aboutCard.style.left         = cX + 'px';
     aboutCard.style.top          = cY + 'px';
     aboutCard.style.borderRadius = cR + 'px';
+    aboutCard.style.position     = 'absolute';
+    aboutCard.style.zIndex       = '50';
 
     const tf = Math.max(0, 1 - t * 2.8);
     if (aboutInner) {
@@ -1948,7 +1958,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (aboutPlaySvg) { aboutPlaySvg.setAttribute('width', si); aboutPlaySvg.setAttribute('height', si); }
     }
 
-    if (t >= 0.97) {
+    if (t >= 0.95) {
       if (!isFS) {
         isFS = true;
         if (aboutFsUI) aboutFsUI.classList.add('show');
@@ -2025,7 +2035,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ScrollTrigger.create({
       trigger: aboutSection,
       start: 'top top',
-      end: '+=900',
+      end: () => '+=900',
       onUpdate: self => {
         targetProg = self.progress;
         if (!rafId) rafId = requestAnimationFrame(smoothStep);
@@ -2072,7 +2082,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     // Scroll page smoothly to expand and play the video
     aboutPlayBtn.addEventListener('click', () => {
-      const targetY = aboutSection.getBoundingClientRect().top + window.scrollY + 600;
+      const targetY = aboutSection.getBoundingClientRect().top + window.scrollY + 450;
       window.scrollTo({ top: targetY, behavior: 'smooth' });
     });
   }

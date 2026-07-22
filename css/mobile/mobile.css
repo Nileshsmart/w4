@@ -1355,5 +1355,86 @@
     line-height: 1 !important;
     word-break: break-word !important;
   }
+
+  /* ── HERO REEL & ABOUT REEL MOBILE OPTIMIZATIONS ── */
+  .home-reel-spacer,
+  .about-reel-spacer {
+    height: 900px !important;
+  }
+
+  .about-reel-section,
+  #about-reel-section {
+    position: sticky !important;
+    top: 0 !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    background: #000 !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 20px !important;
+    z-index: 15 !important;
+  }
+
+  /* HOME REEL SECTION (MOBILE):
+     Pushed down (margin-top: 85vh) so the Arc of Cards is 100% visible on mobile.
+     Transparent background so it doesn't cover hero cards.
+     Centered vertically in viewport when sticky. */
+  #home-reel-section {
+    position: sticky !important;
+    top: 0 !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    background: transparent !important;
+    margin-top: 85vh !important;
+    padding-top: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 24px !important;
+    z-index: 15 !important;
+  }
+
+  .bbb-stack-wrapper {
+    position: relative !important;
+    z-index: 20 !important;
+  }
+
+  #home-reel-section .hero-inner-text {
+    width: 90% !important;
+    max-width: 480px !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+  }
+
+  .arc-hero-para {
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+    color: #111111 !important;
+    font-weight: 500 !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+  }
+
+  #home-reel-section .play-text,
+  #home-reel-section .reel-text {
+    color: #3d3dff !important;
+    font-size: clamp(28px, 8vw, 42px) !important;
+  }
+
+  .home-play-btn,
+  .about-play-btn {
+    gap: 12px !important;
+  }
+
+  #home-card-anchor,
+  #about-card-anchor {
+    width: 110px !important;
+    height: 68px !important;
+  }
 }
 
