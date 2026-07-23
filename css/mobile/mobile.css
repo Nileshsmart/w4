@@ -185,37 +185,72 @@
 
   /* ── Services ── */
   .services-section {
-    padding-top: clamp(32px, 5vh, 60px);
-    padding-bottom: clamp(48px, 7vh, 80px);
+    padding-top: clamp(24px, 4vh, 48px);
+    padding-bottom: clamp(36px, 5vh, 60px);
   }
 
   .services-section .container {
-    padding: 0 24px;
+    padding: 0 16px;
   }
 
   .service-block {
-    padding: clamp(32px, 5vh, 52px) 0 !important;
+    padding: clamp(20px, 3vh, 32px) 16px !important;
+    margin-bottom: 24px;
+    border-radius: 16px !important;
   }
 
   .service-block-title {
-    font-size: clamp(38px, 10.5vw, 62px);
-    letter-spacing: -1px;
+    font-size: clamp(26px, 7.5vw, 40px) !important;
+    letter-spacing: -0.5px;
+    margin-top: 6px;
   }
 
   .service-badge {
-    font-size: 9px;
-    letter-spacing: 2px;
+    font-size: 8.5px;
+    letter-spacing: 1.5px;
+    padding: 3px 8px;
   }
 
   .service-block-desc {
-    font-size: 14px;
-    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 8px;
+  }
+
+  .service-sub-grid {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+
+  .service-sub-block {
+    padding: 10px 14px !important;
+    border-radius: 8px !important;
+  }
+
+  .service-sub-block h4 {
+    font-size: 12px !important;
+  }
+
+  .svc-cs-card {
+    flex: 0 0 clamp(240px, 82vw, 290px) !important;
+    min-width: 230px !important;
+    padding: 14px 16px !important;
+    border-radius: 12px !important;
+  }
+
+  .svc-cs-client {
+    font-size: 15px !important;
+  }
+
+  .svc-cs-headline {
+    font-size: 12px !important;
+    margin-bottom: 8px !important;
   }
 
   .services-cta {
-    border-radius: 20px;
-    padding: clamp(36px, 6vh, 60px) 24px;
-    margin-top: clamp(36px, 5vh, 60px);
+    border-radius: 16px;
+    padding: clamp(28px, 5vh, 48px) 20px;
+    margin-top: clamp(28px, 4vh, 48px);
   }
 
   .services-cta h3 {
@@ -978,7 +1013,7 @@
   }
 
   .service-block-title {
-    font-size: clamp(34px, 11vw, 54px);
+    font-size: clamp(24px, 7vw, 36px) !important;
   }
 
   .howwework-title {
